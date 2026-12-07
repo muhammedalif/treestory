@@ -21,7 +21,22 @@ ol.stops{padding-left:22px}ol.stops a,.mini a{color:var(--head);font-weight:600}
 .wish{font:600 25px/1.4 Fraunces,Georgia,serif;color:var(--head);margin:.3em 0}.ml{font-size:20px}
 input{width:100%;font:inherit;color:var(--ink);background:var(--card);padding:11px 14px;border:2px solid var(--line);border-radius:12px;margin:14px 0 4px}
 .mini{font-size:15px;color:var(--mute)}
-</style></head><body><main class="card"><div class="ic">🌟</div><div class="era">Your blessing</div><h1 id="t"></h1><p class="wish" id="en"></p><p class="ml" id="ml"></p><p id="from"><b></b></p><input id="n" placeholder="Add your name (optional)" aria-label="Your name"><div class="nav"><button class="b o" id="nx">Another blessing</button><button class="b" id="sh">Share on WhatsApp</button></div><p class="foot">Joy @ Kinder · #KinderJoy</p></main></body></html><script>
+
+.hero{position:relative;height:150px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:0 0 16px;background:linear-gradient(160deg,var(--h1),var(--h2))}
+.hero .ic{position:relative;font-size:76px;line-height:1}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(3px 3px at 25px 30px,#fff,transparent),radial-gradient(2px 2px at 110px 70px,#fffc,transparent),radial-gradient(3px 3px at 170px 15px,#fff,transparent),radial-gradient(2px 2px at 70px 120px,#fffc,transparent);background-size:200px 160px;animation:fall 7s linear infinite}
+.snow::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 45px 60px,#fff9,transparent),radial-gradient(2px 2px at 140px 110px,#fff9,transparent);background-size:160px 130px;animation:fall2 11s linear infinite}
+@keyframes fall{to{background-position:0 160px}}@keyframes fall2{to{background-position:0 130px}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes flick{0%,100%{transform:scale(1);filter:drop-shadow(0 0 12px #ffb347)}30%{transform:scale(1.06,.96);filter:drop-shadow(0 0 24px #ffd27a)}60%{transform:scale(.97,1.05)}}
+@keyframes float{0%,100%{transform:translateY(6px) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px #ffe08a);transform:scale(1)}50%{filter:drop-shadow(0 0 26px #fff3b0);transform:scale(1.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes twinkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(20deg) scale(1.15)}}
+@keyframes grow{0%{transform:scale(.55)}100%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero .ic,.snow,.snow::after{animation:none!important}}
+</style></head><body><main class="card"><div class="hero" style="--h1:#6a0f1e;--h2:#9b1c2e"><div class="snow"></div><div class="ic" style="animation:twinkle 3s ease-in-out infinite">🌟</div></div><div class="era">Your blessing</div><h1 id="t"></h1><p class="wish" id="en"></p><p class="ml" id="ml"></p><p id="from"><b></b></p><input id="n" placeholder="Add your name (optional)" aria-label="Your name"><div class="nav"><button class="b o" id="nx">Another blessing</button><button class="b" id="sh">Share on WhatsApp</button></div><p><a href="booth.html" style="color:var(--head);font-weight:600">Take a Christmas selfie with the tree</a></p><p class="foot">Joy @ Kinder · #KinderJoy</p></main></body></html><script>
 const B=[["Peace", "May the peace of Bethlehem's night fill your home.", "ബെത്ലഹേമിലെ രാത്രിയുടെ സമാധാനം നിങ്ങളുടെ വീട്ടിൽ നിറയട്ടെ."], ["Joy", "May every day of the year feel a little like Christmas morning.", "വർഷത്തിലെ ഓരോ ദിവസവും ക്രിസ്മസ് പ്രഭാതം പോലെ സന്തോഷകരമാകട്ടെ."], ["Health", "Wishing you health, healing and strength for the year ahead.", "വരും വർഷത്തിൽ ആരോഗ്യവും സൗഖ്യവും കരുത്തും നേരുന്നു."], ["Love", "May love find you in the people beside you and in every small kindness.", "ചുറ്റുമുള്ളവരിലും ഓരോ ചെറിയ നന്മയിലും സ്നേഹം നിങ്ങളെ തേടിയെത്തട്ടെ."], ["Hope", "May hope shine like the star over Bethlehem, even on your longest night shift.", "ബെത്ലഹേമിലെ നക്ഷത്രം പോലെ പ്രതീക്ഷ നിങ്ങളുടെ ഏറ്റവും നീണ്ട രാത്രിയിലും തിളങ്ങട്ടെ."], ["Gratitude", "Thank you for the care you give and receive. Merry Christmas and a blessed New Year!", "നിങ്ങൾ നൽകുന്നതും സ്വീകരിക്കുന്നതുമായ കരുതലിന് നന്ദി. ക്രിസ്മസ് ആശംസകളും അനുഗ്രഹീതമായ പുതുവത്സരവും!"]];const q=new URLSearchParams(location.search);
 let i=parseInt(q.get('b'))-1;if(!(i>=0&&i<B.length))i=Math.floor(Math.random()*B.length);
 const $=id=>document.getElementById(id);
@@ -31,4 +46,6 @@ $('n').oninput=()=>{$('from').textContent=who()?'With love, '+who():''};
 $('nx').onclick=()=>{i=(i+1)%B.length;show()};
 $('sh').onclick=()=>{const m=B[i][1]+'\n'+B[i][2]+(who()?'\n'+who():'')+'\n\nJoy @ Kinder 🎄 '+location.href.split('?')[0];window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')};
 show();
-</script>
+</script><script>(function(){var N=8,C=["Find the QR tied to a red apple 🍎", "Find the QR beside a small candle 🕯️", "Find the QR wearing a golden crown 👑", "Find the QR on a shiny glass ball 🔮", "Find the QR on a silver tree-shaped ornament 🎄", "Find the QR with a bright paper star ⭐", "Find the QR with a tiny green leaf 🌱", "You have reached the last stop. Scan any QR marked ❤️ to receive a blessing."],L=["ancient", "paradise", "candles", "royal", "glass", "artificial", "kerala", "tomorrow"],p=0;
+try{p=parseInt(localStorage.getItem('kinderTreeStep')||'0')||0}catch(e){return}
+if(p<N){document.querySelector('main').innerHTML='<div class="ic">🎁</div><h1>Your blessing is waiting</h1><p>Finish the story of the tree first, then your blessing unlocks. You are at <b>stop '+(p+1)+'</b>.</p>'+(p?'<div class="clue"><b>Where is your next QR?</b><br>'+C[p-1]+'</div>':'')+'<div class="nav"><a class="b" href="'+L[p]+'.html">Show stop '+(p+1)+'</a></div><p class="foot">Joy @ Kinder · #KinderJoy</p>'}})();</script>

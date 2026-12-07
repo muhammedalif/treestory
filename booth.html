@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Christmas selfie booth</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#0e2f26;--card:#f3f6f1;--ink:#1d2b25;--head:#0e2f26;--cran:#9b1c2e;--gold:#d9a441;--fact:#fff;--clue:#0e2f26;--clueink:#f3f6f1;--mute:#6b7a72;--dot:#cfd8cf;--line:#b9c5bb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06120d;--card:#15241d;--ink:#e6eee8;--head:#ecc980;--cran:#c8344a;--fact:#1d3027;--clue:#0b1914;--clueink:#e6eee8;--mute:#93a39a;--dot:#34473d;--line:#3d5246}}
+:root[data-theme="dark"]{--bg:#06120d;--card:#15241d;--ink:#e6eee8;--head:#ecc980;--cran:#c8344a;--fact:#1d3027;--clue:#0b1914;--clueink:#e6eee8;--mute:#93a39a;--dot:#34473d;--line:#3d5246}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:16px;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans Malayalam",system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start}
+.card{width:100%;max-width:560px;background:var(--card);border-radius:22px;border-top:8px solid var(--gold);padding:26px 24px 20px}
+h1{font:700 32px/1.15 Fraunces,Georgia,serif;color:var(--head);margin:.15em 0 .5em}
+.ic{font-size:58px;line-height:1}.era{color:var(--cran);font-weight:600;font-size:15px}
+.fact{background:var(--fact);border-left:5px solid var(--cran);padding:12px 14px;border-radius:6px;margin:18px 0}
+.clue{background:var(--clue);color:var(--clueink);padding:14px 16px;border-radius:14px;margin:18px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.b{display:inline-block;background:var(--cran);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font:inherit;font-weight:600;border:2px solid var(--cran);cursor:pointer}
+.b.o{background:none;color:var(--head);border-color:var(--head)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dots{display:flex;gap:7px;margin-bottom:14px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--dot)}.dots i.on{background:var(--cran)}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin:24px 0 0}
+ol.stops{padding-left:22px}ol.stops a,.mini a{color:var(--head);font-weight:600}
+.wish{font:600 25px/1.4 Fraunces,Georgia,serif;color:var(--head);margin:.3em 0}.ml{font-size:20px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--card);padding:11px 14px;border:2px solid var(--line);border-radius:12px;margin:14px 0 4px}
+.mini{font-size:15px;color:var(--mute)}
+
+.hero{position:relative;height:150px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:0 0 16px;background:linear-gradient(160deg,var(--h1),var(--h2))}
+.hero .ic{position:relative;font-size:76px;line-height:1}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(3px 3px at 25px 30px,#fff,transparent),radial-gradient(2px 2px at 110px 70px,#fffc,transparent),radial-gradient(3px 3px at 170px 15px,#fff,transparent),radial-gradient(2px 2px at 70px 120px,#fffc,transparent);background-size:200px 160px;animation:fall 7s linear infinite}
+.snow::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 45px 60px,#fff9,transparent),radial-gradient(2px 2px at 140px 110px,#fff9,transparent);background-size:160px 130px;animation:fall2 11s linear infinite}
+@keyframes fall{to{background-position:0 160px}}@keyframes fall2{to{background-position:0 130px}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes flick{0%,100%{transform:scale(1);filter:drop-shadow(0 0 12px #ffb347)}30%{transform:scale(1.06,.96);filter:drop-shadow(0 0 24px #ffd27a)}60%{transform:scale(.97,1.05)}}
+@keyframes float{0%,100%{transform:translateY(6px) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px #ffe08a);transform:scale(1)}50%{filter:drop-shadow(0 0 26px #fff3b0);transform:scale(1.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes twinkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(20deg) scale(1.15)}}
+@keyframes grow{0%{transform:scale(.55)}100%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero .ic,.snow,.snow::after{animation:none!important}}
+</style></head><body><main class="card"><div class="hero" style="--h1:#6a0f1e;--h2:#0e2f26"><div class="snow"></div><div class="ic" style="animation:pulse 2.6s ease-in-out infinite">📸</div></div><h1>Selfie booth</h1><p>Pick a Christmas frame, then take your selfie. Save it as a photo, or make an animated GIF to share. Your photo stays on your phone and is never uploaded.</p><style>h2.h2{font:700 22px Fraunces,Georgia,serif;color:var(--head);margin:1.3em 0 .5em}.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.th{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:inherit;font-weight:600;text-align:center}.th canvas{width:100%;height:auto;border-radius:12px;display:block;border:4px solid transparent}.th.on canvas{border-color:var(--cran)}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{padding:7px 14px;font-size:14px}</style><h2 class="h2">1. Choose your frame</h2><div class="fg" id="fg"></div><h2 class="h2">2. Take your selfie</h2><input type="file" id="f1" accept="image/*" capture="user" hidden><input type="file" id="f2" accept="image/*" hidden><div class="nav"><button class="b" id="take">Take a selfie</button><button class="b o" id="pick">Choose a photo</button></div><canvas id="c" width="1080" height="1350" style="width:100%;height:auto;border-radius:14px;display:none;margin-top:18px"></canvas><div class="chips" id="ch" style="display:none"></div><div class="nav" id="act" style="display:none"><button class="b o" onclick="document.getElementById('f1').click()">Retake</button><button class="b o" id="save">Save photo</button><button class="b" id="mk">Make animated GIF</button></div><p class="mini" id="st"></p><div id="gw" style="display:none"><img id="gi" alt="Your animated Christmas card" style="width:100%;height:auto;border-radius:14px"><div class="nav"><button class="b o" id="sg">Save GIF</button><button class="b" id="hg">Share GIF</button></div></div><p class="foot">Joy @ Kinder · #KinderJoy</p></main></body></html><script src="gif.js"></script><script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d'),W=1080,H=1350,TAU=Math.PI*2;
+const F=[
+{n:'Classic',bg:['#0e2f26','#17503f','#9b1c2e'],bd:'#d9a441',tc:'#ffd98a',tx:'#fff',bl:['#ff4d5e','#ffd166','#5be37d','#7cc7ff'],ce:['⭐','🎄'],sn:'rgba(255,255,255,.8)',ns:60},
+{n:'Kerala star',bg:['#2a0a12','#6b1526','#d98a1c'],bd:'#ffd166',tc:'#ffe29a',tx:'#fff',bl:['#ffd166','#ffb347','#fff0b3','#ff8a3d'],ce:['🪔','⭐'],sn:'rgba(255,240,200,.7)',ns:25,deco:'stars'},
+{n:'Bethlehem night',bg:['#050b24','#0d1f4f','#1c3a7a'],bd:'#9fc3ff',tc:'#fff3b0',tx:'#fff',bl:['#fff3b0','#cfe3ff','#fff3b0','#9fc3ff'],ce:['✨','🌙'],sn:'rgba(255,255,255,.9)',ns:40,deco:'bstar'},
+{n:'Santa red',bg:['#6a0f1e','#b3262b','#e84a4a'],bd:'#ffffff',tc:'#ffffff',tx:'#fff',bl:['#ffffff','#ffd166','#ffffff','#ffd166'],ce:['🎅','🎁'],sn:'rgba(255,255,255,.9)',ns:70},
+{n:'Snow globe',bg:['#bfe3ff','#8ec5f2','#e8f5ff'],bd:'#ffffff',tc:'#0e3a66',tx:'#0e3a66',bl:['#ffffff','#bfe3ff','#ffffff','#9fd0ff'],ce:['⛄','❄️'],sn:'rgba(255,255,255,.95)',ns:110,lt:1},
+{n:'Golden glow',bg:['#0b0b0b','#2a2108','#6b5210'],bd:'#f0c86b',tc:'#f0c86b',tx:'#fff2c0',bl:['#f0c86b','#fff2c0','#f0c86b','#c99a2e'],ce:['✨','🌟'],sn:'rgba(255,230,150,.8)',ns:50,deco:'spark'}];
+function rr(g,a,b,w,h,r){g.beginPath();g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.closePath()}
+function star(g,cx,cy,R,r,n,fill){g.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,d=i%2?r:R;g.lineTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d)}g.closePath();g.fillStyle=fill;g.fill()}
+const DECO={
+stars(g,t){[165,W-165].forEach((px,i)=>{g.save();g.translate(px,160);g.rotate(Math.sin(TAU*(t+i*.5))*.18);g.strokeStyle='#ffd166';g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.lineTo(0,90);g.stroke();g.shadowColor='#ffd166';g.shadowBlur=25;star(g,0,140,50,24,5,'#ffe29a');g.restore()})},
+bstar(g,t){const s=1+.12*Math.sin(TAU*t*2);g.save();g.translate(W-170,290);g.shadowColor='#fff3b0';g.shadowBlur=40;star(g,0,0,70*s,16*s,4,'#fff3b0');g.rotate(Math.PI/4);star(g,0,0,44*s,10*s,4,'#ffffff');g.restore()},
+spark(g,t){for(let i=0;i<14;i++){const s=Math.max(0,Math.sin(TAU*(t*2+i/14)))*26;if(s>1)star(g,(i*197+80)%W,(i*311+260)%(H-400)+220,s,s*.22,4,'#fff2c0')}}};
+let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const flakes=Array.from({length:110},()=>({x:rn()*W,y:rn()*H,r:2+rn()*4,m:1+Math.floor(rn()*3),a:10+rn()*25,p:rn()}));
+const bulbs=[];for(let p=40;p<=W-40;p+=50)bulbs.push([p,30]);for(let p=80;p<=H-80;p+=50)bulbs.push([W-30,p]);for(let p=W-40;p>=40;p-=50)bulbs.push([p,H-30]);for(let p=H-80;p>=80;p-=50)bulbs.push([30,p]);
+function mkBase(th,img){const b=document.createElement('canvas');b.width=W;b.height=H;const y=b.getContext('2d');
+let g=y.createLinearGradient(0,0,W,H);g.addColorStop(0,th.bg[0]);g.addColorStop(.55,th.bg[1]);g.addColorStop(1,th.bg[2]);y.fillStyle=g;y.fillRect(0,0,W,H);
+const m=60,t=200,bt=250,pw=W-2*m,ph=H-t-bt;y.save();rr(y,m,t,pw,ph,40);y.clip();
+if(img){const s=Math.max(pw/img.width,ph/img.height),w=img.width*s,h=img.height*s;y.drawImage(img,m+(pw-w)/2,t+(ph-h)/2,w,h)}
+else{const q=y.createLinearGradient(0,t,0,t+ph);q.addColorStop(0,'#cfd8dc');q.addColorStop(1,'#90a4ae');y.fillStyle=q;y.fillRect(m,t,pw,ph);y.fillStyle='rgba(255,255,255,.55)';y.beginPath();y.arc(W/2,t+ph*.42,150,0,7);y.fill();y.beginPath();y.ellipse(W/2,t+ph+20,300,330,0,0,7);y.fill()}
+y.restore();rr(y,m,t,pw,ph,40);y.lineWidth=10;y.strokeStyle=th.bd;y.stroke();return b}
+function frame(g,t,th,base){g.drawImage(base,0,0);
+g.fillStyle=th.sn;for(let i=0;i<th.ns;i++){const f=flakes[i];g.beginPath();g.arc(f.x+Math.sin(TAU*(t+f.p))*f.a,(f.y+t*H*f.m)%H,f.r,0,7);g.fill()}
+if(th.deco)DECO[th.deco](g,t);
+const k=Math.floor(t*4);bulbs.forEach((b,i)=>{const lv=.45+.55*(.5+.5*Math.sin(TAU*(t*2+i/12)));g.fillStyle=th.bl[(i+k)%4];
+g.globalAlpha=.25*lv;g.beginPath();g.arc(b[0],b[1],20,0,7);g.fill();g.globalAlpha=.4+.6*lv;g.beginPath();g.arc(b[0],b[1],11,0,7);g.fill()});g.globalAlpha=1;
+g.textAlign='center';g.shadowColor=th.tc+'cc';g.shadowBlur=12+10*Math.sin(TAU*t);
+g.font='700 96px Fraunces,Georgia,serif';g.fillStyle=th.tc;g.fillText('Merry Christmas',W/2,140);
+g.shadowColor=th.lt?'rgba(255,255,255,.8)':'rgba(0,0,0,.5)';g.shadowBlur=10;
+g.font='600 64px "Noto Sans Malayalam",system-ui,sans-serif';g.fillStyle=th.tx;g.fillText('by Team പുൽക്കൂട്',W/2,H-150);
+g.font='600 36px system-ui,sans-serif';g.fillStyle=th.tc;g.fillText('Joy @ Kinder  #KinderJoy',W/2,H-92);g.shadowBlur=0;
+g.font=Math.round(80*(1+.14*Math.sin(TAU*t*2)))+'px serif';g.fillText(th.ce[0],105,135);g.fillText(th.ce[0],W-105,135);
+g.font='80px serif';g.fillText(th.ce[1],105,H-120);g.fillText(th.ce[1],W-105,H-120)}
+let cur=0,photo=null,base=null,tm=null,gifBlob=null;
+function setFrame(i){cur=i;document.querySelectorAll('.th').forEach((e,j)=>e.classList.toggle('on',j==i));document.querySelectorAll('.chip').forEach((e,j)=>e.classList.toggle('o',j!=i));if(photo)base=mkBase(F[i],photo)}
+(async()=>{try{await document.fonts.load('700 96px Fraunces');await document.fonts.load('600 64px "Noto Sans Malayalam"','പുൽക്കൂട്')}catch(e){}
+F.forEach((th,i)=>{const b=document.createElement('button');b.className='th';b.innerHTML='<canvas width="270" height="338"></canvas>'+th.n;b.onclick=()=>setFrame(i);$('fg').appendChild(b);
+const g=b.firstChild.getContext('2d');g.scale(.25,.25);frame(g,.3,th,mkBase(th,null));
+const q=document.createElement('button');q.className='chip b o';q.textContent=th.n;q.onclick=()=>setFrame(i);$('ch').appendChild(q)});setFrame(0)})();
+function play(){clearInterval(tm);const t0=performance.now();tm=setInterval(()=>frame(x,((performance.now()-t0)/2400)%1,F[cur],base),80)}
+function load(f){if(!f)return;const img=new Image();img.onload=()=>{photo=img;base=mkBase(F[cur],photo);c.style.display='block';$('ch').style.display='flex';$('act').style.display='flex';$('gw').style.display='none';play();c.scrollIntoView({behavior:'smooth'})};img.src=URL.createObjectURL(f)}
+$('take').onclick=()=>$('f1').click();$('pick').onclick=()=>$('f2').click();
+$('f1').onchange=$('f2').onchange=e=>{const f=e.target.files[0];e.target.value='';load(f)};
+$('save').onclick=()=>{frame(x,0,F[cur],base);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='joy-at-kinder-selfie.png';a.click()},'image/png')};
+$('mk').onclick=()=>{const N=16,w=480,h=600,s=document.createElement('canvas');s.width=w;s.height=h;const sx=s.getContext('2d');
+clearInterval(tm);$('st').textContent='Making your GIF… 0%';$('mk').disabled=true;
+const gif=new GIF({workers:2,quality:8,width:w,height:h,workerScript:'gif.worker.js'});
+for(let i=0;i<N;i++){frame(x,i/N,F[cur],base);sx.drawImage(c,0,0,w,h);gif.addFrame(sx,{copy:true,delay:150})}
+gif.on('progress',p=>$('st').textContent='Making your GIF… '+Math.round(p*100)+'%');
+gif.on('finished',b=>{gifBlob=b;$('gi').src=URL.createObjectURL(b);$('gw').style.display='block';$('st').textContent='Your animated card is ready. Press and hold the picture to save it, or use the buttons.';$('mk').disabled=false;play();$('gw').scrollIntoView({behavior:'smooth'})});
+gif.render()};
+$('sg').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(gifBlob);a.download='joy-at-kinder-christmas.gif';a.click()};
+$('hg').onclick=async()=>{const f=new File([gifBlob],'joy-at-kinder-christmas.gif',{type:'image/gif'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'Merry Christmas from Team പുൽക്കൂട് 🎄 #KinderJoy'})}catch(e){}}else $('sg').click()};
+</script>

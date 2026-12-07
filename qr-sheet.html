@@ -3,7 +3,7 @@ body{font:16px system-ui,sans-serif;margin:20px;background:#fff;color:#1d2b25}
 input{width:min(520px,100%);padding:8px}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,230px);gap:26px 20px;justify-content:center;margin-top:20px}
 .tag{position:relative;width:230px;padding-bottom:16px;color:#fff;text-align:center;break-inside:avoid;clip-path:polygon(16% 0,84% 0,100% 9%,100% 100%,0 100%,0 9%)}
-.tag.h{background:linear-gradient(#0e2f26,#17503f)}.tag.w{background:linear-gradient(#9b1c2e,#6a0f1e)}
+.tag.h{background:linear-gradient(#0e2f26,#17503f)}.tag.w{background:linear-gradient(#9b1c2e,#6a0f1e)}.tag.f{background:linear-gradient(#6b3f00,#a8741a)}.tag.f .top{background:#0e2f26;color:#f3f6f1}
 .hole{position:absolute;top:10px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #f0c86b}
 .top{background:#d9a441;color:#2b1d00;font-weight:700;font-size:15px;padding:32px 0 7px;margin-bottom:14px}
 .qr{width:170px;margin:0 auto;background:#fff;padding:8px;border-radius:16px}.qr svg{display:block;width:100%;height:auto}
@@ -22,7 +22,7 @@ function tag(cls,top,title,sub,url,dot,eye,icon){const d=document.createElement(
 d.innerHTML='<div class="hole"></div><div class="top">'+top+'</div><div class="qr">'+svg(url,dot,eye,icon)+'</div><div class="cap"><b>'+title+'</b><span>'+sub+'</span></div>';if(!cur||cur.children.length>=6){cur=document.createElement('div');cur.className='pg';$('g').appendChild(cur);}cur.appendChild(d);}
 function make(){$('g').innerHTML='';cur=null;let base=($('base')||{}).value||'';if(base&&!base.endsWith('/'))base+='/';
 S.forEach((s,i)=>tag('h','Stop '+(i+1)+' of '+S.length,s[1],'Scan with your phone camera',DEMO?DEMO+'#'+s[0]:base+s[0]+'.html','#0e2f26','#9b1c2e',s[3]));
-B.forEach((b,i)=>tag('w','Blessing '+(i+1),b[0]+' blessing','Scan for your Christmas wish',DEMO?DEMO+'#wish-'+(i+1):base+'wish.html?b='+(i+1),'#9b1c2e','#0e2f26','❤️'));}
+B.forEach((b,i)=>tag('w','Blessing '+(i+1),b[0]+' blessing','Scan for your Christmas wish',DEMO?DEMO+'#wish-'+(i+1):base+'wish.html?b='+(i+1),'#9b1c2e','#0e2f26','❤️'));tag('f','Selfie booth','Pick a frame, take a selfie','Scan to open the selfie booth',DEMO?DEMO:base+'booth.html','#7a4a00','#0e2f26','📸');}
 if($('base')){$('base').value=location.href.replace(/[^\/]*$/,'');$('go').onclick=make;}
 make();
 </script></body></html>

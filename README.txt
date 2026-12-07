@@ -7,5 +7,10 @@ THE TREE THAT TELLS A STORY - Joy @ Kinder
 3. Press Print. 8 history tags (in order) and 6 blessing tags (red, with hearts). Cut along the tag shapes and punch the hole for a ribbon.
 4. Test every QR with a phone on hospital Wi-Fi and on mobile data before the competition.
 
+JUDGES: share this link only with the judges (it unlocks every stop on their phone): YOUR-WEBSITE/judges-kinder2026.html
+SELFIE BOOTH: YOUR-WEBSITE/booth.html (also has its own QR tag).
+
+Bundled library: gif.js and gif.worker.js (gif.js by Johan Nordberg, MIT licence) make the animated GIF in the selfie frame.
+
 Files: index.html (start), 8 history pages, wish.html (blessings, ?b=1 to ?b=6), qr-sheet.html.
 Please have a Malayalam speaker proofread the blessings in wish.html.

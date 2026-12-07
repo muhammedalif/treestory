@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Judges preview</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#0e2f26;--card:#f3f6f1;--ink:#1d2b25;--head:#0e2f26;--cran:#9b1c2e;--gold:#d9a441;--fact:#fff;--clue:#0e2f26;--clueink:#f3f6f1;--mute:#6b7a72;--dot:#cfd8cf;--line:#b9c5bb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06120d;--card:#15241d;--ink:#e6eee8;--head:#ecc980;--cran:#c8344a;--fact:#1d3027;--clue:#0b1914;--clueink:#e6eee8;--mute:#93a39a;--dot:#34473d;--line:#3d5246}}
+:root[data-theme="dark"]{--bg:#06120d;--card:#15241d;--ink:#e6eee8;--head:#ecc980;--cran:#c8344a;--fact:#1d3027;--clue:#0b1914;--clueink:#e6eee8;--mute:#93a39a;--dot:#34473d;--line:#3d5246}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:16px;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans Malayalam",system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start}
+.card{width:100%;max-width:560px;background:var(--card);border-radius:22px;border-top:8px solid var(--gold);padding:26px 24px 20px}
+h1{font:700 32px/1.15 Fraunces,Georgia,serif;color:var(--head);margin:.15em 0 .5em}
+.ic{font-size:58px;line-height:1}.era{color:var(--cran);font-weight:600;font-size:15px}
+.fact{background:var(--fact);border-left:5px solid var(--cran);padding:12px 14px;border-radius:6px;margin:18px 0}
+.clue{background:var(--clue);color:var(--clueink);padding:14px 16px;border-radius:14px;margin:18px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.b{display:inline-block;background:var(--cran);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font:inherit;font-weight:600;border:2px solid var(--cran);cursor:pointer}
+.b.o{background:none;color:var(--head);border-color:var(--head)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dots{display:flex;gap:7px;margin-bottom:14px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--dot)}.dots i.on{background:var(--cran)}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin:24px 0 0}
+ol.stops{padding-left:22px}ol.stops a,.mini a{color:var(--head);font-weight:600}
+.wish{font:600 25px/1.4 Fraunces,Georgia,serif;color:var(--head);margin:.3em 0}.ml{font-size:20px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--card);padding:11px 14px;border:2px solid var(--line);border-radius:12px;margin:14px 0 4px}
+.mini{font-size:15px;color:var(--mute)}
+
+.hero{position:relative;height:150px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:0 0 16px;background:linear-gradient(160deg,var(--h1),var(--h2))}
+.hero .ic{position:relative;font-size:76px;line-height:1}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(3px 3px at 25px 30px,#fff,transparent),radial-gradient(2px 2px at 110px 70px,#fffc,transparent),radial-gradient(3px 3px at 170px 15px,#fff,transparent),radial-gradient(2px 2px at 70px 120px,#fffc,transparent);background-size:200px 160px;animation:fall 7s linear infinite}
+.snow::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 45px 60px,#fff9,transparent),radial-gradient(2px 2px at 140px 110px,#fff9,transparent);background-size:160px 130px;animation:fall2 11s linear infinite}
+@keyframes fall{to{background-position:0 160px}}@keyframes fall2{to{background-position:0 130px}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes flick{0%,100%{transform:scale(1);filter:drop-shadow(0 0 12px #ffb347)}30%{transform:scale(1.06,.96);filter:drop-shadow(0 0 24px #ffd27a)}60%{transform:scale(.97,1.05)}}
+@keyframes float{0%,100%{transform:translateY(6px) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 6px #ffe08a);transform:scale(1)}50%{filter:drop-shadow(0 0 26px #fff3b0);transform:scale(1.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes twinkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(20deg) scale(1.15)}}
+@keyframes grow{0%{transform:scale(.55)}100%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero .ic,.snow,.snow::after{animation:none!important}}
+</style></head><body><main class="card"><div class="ic">🎓</div><h1>Judges’ preview</h1><p>Every stop and blessing is now unlocked on this phone. Open any page, in any order.</p><ol class="stops"><li><a href="ancient.html">Ancient evergreens</a></li><li><a href="paradise.html">The paradise tree</a></li><li><a href="candles.html">Candles and a legend</a></li><li><a href="royal.html">The royal trees</a></li><li><a href="glass.html">Glass, tinsel and electric light</a></li><li><a href="artificial.html">The artificial tree</a></li><li><a href="kerala.html">Christmas in Kerala</a></li><li><a href="tomorrow.html">Tomorrow's tree</a></li><li><a href="wish.html?b=1">Peace blessing</a></li><li><a href="wish.html?b=2">Joy blessing</a></li><li><a href="wish.html?b=3">Health blessing</a></li><li><a href="wish.html?b=4">Love blessing</a></li><li><a href="wish.html?b=5">Hope blessing</a></li><li><a href="wish.html?b=6">Gratitude blessing</a></li><li><a href="booth.html">Selfie booth</a></li></ol><div class="nav"><a class="b" href="index.html">Start page</a></div><p class="foot">Joy @ Kinder · #KinderJoy</p></main></body></html><script>try{localStorage.setItem('kinderTreeStep','8')}catch(e){}</script>
