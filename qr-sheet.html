@@ -9,6 +9,7 @@ input{width:min(520px,100%);padding:8px}
 .qr{width:170px;margin:0 auto;background:#fff;padding:8px;border-radius:16px}.qr svg{display:block;width:100%;height:auto}
 .cap b{display:block;font:700 18px/1.25 Fraunces,Georgia,serif;margin-top:13px;padding:0 12px}
 .cap span{font-size:12px;opacity:.85}
+.big{text-align:center;max-width:520px;margin:30px auto;padding:30px 28px;border-radius:24px;background:linear-gradient(#0e2f26,#17503f);color:#fff}.big img{height:64px;background:#fff;border-radius:12px;padding:8px 14px}.big h2{font:700 42px Fraunces,Georgia,serif;margin:.4em 0 .1em;color:#ffd98a}.bq{width:340px;max-width:100%;margin:14px auto;background:#fff;padding:14px;border-radius:22px}.bq svg{display:block;width:100%;height:auto}
 .lg{background:#fff;width:130px;margin:12px auto 0;border-radius:8px;padding:3px 8px}.lg img{display:block;width:100%;height:auto}
 @page{size:A4;margin:8mm}@media print{.ctl{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0}.pg{grid-template-columns:repeat(3,230px);gap:12mm 4mm;margin:0;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}}
 </style></head><body><div class="ctl"><h2>QR tags</h2><p>Open this page from your live website and the address fills in automatically. Check it, press Make QR tags, then Print (6 tags per A4 page) and cut along the tag shapes.</p><input id="base" aria-label="Website address"> <button id="go">Make QR tags</button> <button onclick="print()">Print</button></div><div id="g"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><script>
@@ -21,9 +22,10 @@ s+='<circle cx="'+(c+.5)+'" cy="'+(r+.5)+'" r=".46" fill="'+dot+'"/>';}
 return s+'<circle cx="'+m+'" cy="'+m+'" r="'+(z/2+.3)+'" fill="#fff" stroke="'+eye+'" stroke-width=".5"/><text x="'+m+'" y="'+(m+z*.19)+'" font-size="'+(z*.6)+'" text-anchor="middle">'+icon+'</text></svg>';}
 function tag(cls,top,title,sub,url,dot,eye,icon){const d=document.createElement('div');d.className='tag '+cls;
 d.innerHTML='<div class="hole"></div><div class="top">'+top+'</div><div class="qr">'+svg(url,dot,eye,icon)+'</div><div class="cap"><b>'+title+'</b><span>'+sub+'</span></div>'+(DEMO?'':'<div class="lg"><img src="logo.png" alt=""></div>');if(!cur||cur.children.length>=6){cur=document.createElement('div');cur.className='pg';$('g').appendChild(cur);}cur.appendChild(d);}
+function big(url){const d=document.createElement('div');d.className='big';d.innerHTML=(DEMO?'':'<img src="logo.png" alt="Kinder Hospitals">')+'<h2>Selfie booth</h2><p>Scan, choose a Christmas frame and take your selfie with the tree.</p><div class="bq">'+svg(url,'#0e2f26','#9b1c2e','📸')+'</div><p><b>by Team പുൽക്കൂട്</b></p>';$('g').appendChild(d)}
 function make(){$('g').innerHTML='';cur=null;let base=($('base')||{}).value||'';if(base&&!base.endsWith('/'))base+='/';
 S.forEach((s,i)=>tag('h','Stop '+(i+1)+' of '+S.length,s[1],'Scan with your phone camera',DEMO?DEMO+'#'+s[0]:base+s[0]+'.html','#0e2f26','#9b1c2e',s[3]));
-B.forEach((b,i)=>tag('w','Blessing '+(i+1),b[0]+' blessing','Scan for your Christmas wish',DEMO?DEMO+'#wish-'+(i+1):base+'wish.html?b='+(i+1),'#9b1c2e','#0e2f26','❤️'));tag('f','Selfie booth','Pick a frame, take a selfie','Scan to open the selfie booth',DEMO?DEMO:base+'booth.html','#7a4a00','#0e2f26','📸');}
+B.forEach((b,i)=>tag('w','Blessing '+(i+1),b[0]+' blessing','Scan for your Christmas wish',DEMO?DEMO+'#wish-'+(i+1):base+'wish.html?b='+(i+1),'#9b1c2e','#0e2f26','❤️'));tag('f','Selfie booth','Pick a frame, take a selfie','Scan to open the selfie booth',DEMO?DEMO:base+'booth.html','#7a4a00','#0e2f26','📸');big(DEMO?DEMO:base+'booth.html')}
 if($('base')){$('base').value=location.href.replace(/[^\/]*$/,'');$('go').onclick=make;}
 make();
 </script></body></html>
